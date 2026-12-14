@@ -59,6 +59,30 @@ services:
         max-size: "10m"
         max-file: "3"
 
+  # Production daily Google Drive sync scheduler: minimal static Rust daemon
+  # that drains Planboard's deduplicated drive_sync_queue at 19:00 UTC
+  # (3:00 PM America/Santo_Domingo) over lab-network. Production only — never
+  # run against staging so staging data cannot overwrite school Drive folders.
+  planboard-drive-scheduler:
+    image: ghcr.io/weleec/planboard-drive-scheduler:latest
+    container_name: planboard-drive-scheduler
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PLANBOARD_URL: http://planboard:3000
+      SYNC_HOUR_UTC: "19"
+      SYNC_MINUTE_UTC: "0"
+    depends_on:
+      - planboard
+    networks:
+      - lab-network
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
   # --------------------------------------------------------------------------
   # Staging, at planboard-dev.mlovera.dev. Same image, one tag apart: `dev` is
   # moved only by a SemVer pre-release tag (vX.Y.Z-dev.N), `latest` above only by

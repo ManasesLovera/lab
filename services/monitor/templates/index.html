@@ -167,7 +167,7 @@
   .env-key { font-family: ui-monospace, monospace; color: var(--muted); word-break: break-all; }
   .env-val { font-family: ui-monospace, monospace; color: var(--text); word-break: break-all; }
   .env-val.masked { color: var(--dim); }
-  dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); padding: 0; width: min(560px, calc(100vw - 32px)); box-shadow: 0 20px 60px rgba(15,23,42,.25); }
+  dialog { margin: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); padding: 0; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; box-shadow: 0 20px 60px rgba(15,23,42,.25); }
   dialog::backdrop { background: rgba(15,23,42,.45); }
   .dlg-head { padding: 18px 22px 0; font-size: 17px; font-weight: 650; }
   .dlg-body { padding: 16px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }

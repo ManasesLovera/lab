@@ -736,10 +736,25 @@ $('secret-refresh').addEventListener('click', openSecretsTab);
 $('secret-reveal').addEventListener('change', e => { secretReveal = e.target.checked; openSecretsTab(); });
 $('secret-form').addEventListener('submit', saveSecret);
 $('sf-cancel').addEventListener('click', () => $('secret-dialog').close());
-$('sf-generate').addEventListener('click', () => {
-  const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_';
-  const a = new Uint32Array(28); crypto.getRandomValues(a);
-  $('sf-password').value = Array.from(a, n => chars[n % chars.length]).join('');
+$('sf-generate').addEventListener('click', async () => {
+  const btn = $('sf-generate');
+  $('sf-err').textContent = '';
+  btn.disabled = true;
+  try {
+    const data = await apiJSON('/api/secrets/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: $('sf-name').value.trim(),
+        username: $('sf-username').value.trim(),
+      }),
+    });
+    $('sf-password').value = data.password;
+  } catch (e) {
+    $('sf-err').textContent = e.message;
+  } finally {
+    btn.disabled = false;
+  }
 });
 $('theme-btn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 $('hw-copy').addEventListener('click', async () => {

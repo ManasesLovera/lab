@@ -867,6 +867,7 @@ func main() {
 	// manages the project .env files.
 	http.HandleFunc("/api/secrets", requireAuth(handleSecrets))
 	http.HandleFunc("/api/secrets/entry", requireAuth(handleSecretEntry))
+	http.HandleFunc("/api/secrets/generate", requireAuth(handleSecretGenerate))
 	http.HandleFunc("/api/secrets/history", requireAuth(handleSecretHistory))
 	http.HandleFunc("/api/env", requireAuth(handleEnv))
 
